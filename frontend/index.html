@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFT Marketplace Frontend</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>NFT Marketplace Frontend</h1>
+      <p>Connect your wallet, mint NFTs, create auctions, place bids, and settle auctions.</p>
+    </header>
+
+    <div class="status-row">
+      <div>
+        <div id="status" class="status">Wallet not connected</div>
+        <div id="contractSummary" class="contract-summary">No contract addresses loaded</div>
+      </div>
+      <button id="connectWallet">Connect Wallet</button>
+    </div>
+
+    <section class="card">
+      <h2>Contract Configuration</h2>
+      <label>MyNFT contract address
+        <input id="myNFTAddress" placeholder="0x..." />
+      </label>
+      <label>NFTAuction contract address
+        <input id="nftAuctionAddress" placeholder="0x..." />
+      </label>
+      <div class="button-row">
+        <button id="loadContracts">Load Contracts</button>
+        <button id="saveContracts">Save Addresses</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mint NFT</h2>
+      <label>Recipient address
+        <input id="mintTo" placeholder="0x... or leave blank for connected wallet" />
+      </label>
+      <label>Token URI
+        <input id="mintURI" placeholder="https://example.com/metadata.json" />
+      </label>
+      <button id="mintButton">Mint NFT</button>
+    </section>
+
+    <section class="card">
+      <h2>Approve NFT For Auction</h2>
+      <label>Token ID
+        <input id="approveTokenId" placeholder="0" />
+      </label>
+      <button id="approveButton">Approve Auction Contract</button>
+    </section>
+
+    <section class="card">
+      <h2>Create Auction</h2>
+      <label>Token ID
+        <input id="auctionTokenId" placeholder="0" />
+      </label>
+      <label>Start price (ETH)
+        <input id="auctionStartPrice" placeholder="0.01" />
+      </label>
+      <label>Duration (hours)
+        <input id="auctionDuration" placeholder="1" />
+      </label>
+      <button id="createAuctionButton">Create Auction</button>
+    </section>
+
+    <section class="card">
+      <h2>Place Bid</h2>
+      <label>Auction ID
+        <input id="bidAuctionId" placeholder="0" />
+      </label>
+      <label>Bid amount (ETH)
+        <input id="bidAmount" placeholder="0.02" />
+      </label>
+      <button id="bidButton">Place Bid</button>
+    </section>
+
+    <section class="card">
+      <h2>Settle Auction</h2>
+      <label>Auction ID
+        <input id="endAuctionId" placeholder="0" />
+      </label>
+      <button id="endAuctionButton">End Auction</button>
+    </section>
+
+    <section class="card">
+      <h2>Query Data</h2>
+      <label>Token ID
+        <input id="queryTokenId" placeholder="0" />
+      </label>
+      <button id="queryTokenButton">Get Token Details</button>
+      <div id="tokenDetails" class="details"></div>
+
+      <label>Auction ID
+        <input id="queryAuctionId" placeholder="0" />
+      </label>
+      <button id="queryAuctionButton">Get Auction Details</button>
+      <div id="auctionDetails" class="details"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.8.0/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
